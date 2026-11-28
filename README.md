@@ -1,6 +1,6 @@
-# AttendX
+# Attendance ECE-4
 
-AttendX reads attendance from the Vignan Institute student portal. Each student signs in with their own portal account; the app does not use a shared account or save credentials.
+Attendance ECE-4 reads attendance from the Vignan Institute student portal. Each student signs in with their own portal account; the app does not use a shared account or save credentials.
 
 ## Run locally
 
