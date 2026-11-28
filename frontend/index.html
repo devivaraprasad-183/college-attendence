@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendX | College Attendance</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="main">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">A</div>
+            <div>
+                <h2>ATTENDANCE <span> ECE-D</span></h2>
+                <p>Your college attendance, clearly.</p>
+            </div>
+        </div>
+    </header>
+
+    <section id="loginSection" class="login-panel">
+
+        <div class="eyebrow">STUDENT PORTAL</div>
+        <h1>Check your Attendance</h1>
+        <p>Attendance chusko mowaa</p>
+
+        <form id="loginForm">
+
+            <label for="username">College username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Nee code number broo"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-describedby="message"
+                required
+            >
+
+            <label for="password">College password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Nee Date of Birth raa babbu"
+                autocomplete="current-password"
+                aria-describedby="message"
+                required
+            >
+
+            <button type="submit" id="loginBtn">
+                <span>Sign in and view attendance</span>
+            </button>
+
+        </form>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+
+        <small>
+            Your credentials are sent only for this request and are not saved.
+        </small>
+
+    </section>
+
+
+    <section id="dashboard" hidden>
+
+        <div class="welcome">
+            <div>
+                <div class="eyebrow">YOUR COLLEGE PORTAL</div>
+                <h1>Attendance overview</h1>
+                <p>Current attendance by subject.</p>
+            </div>
+            <div class="attendance-key" aria-label="Attendance guide">
+                <span><i class="key-dot good"></i> 75% or above</span>
+                <span><i class="key-dot low"></i> Below 75%</span>
+            </div>
+        </div>
+
+        <section class="stats analytics-grid" aria-label="Attendance analytics">
+
+            <article class="insight-card overall-card" id="overallCard" data-status="no_data">
+                <div class="insight-label-row">
+                    <span>Overall attendance</span>
+                    <span class="status-pill" id="overallStatus">No data</span>
+                </div>
+                <strong class="insight-value" id="overall">—</strong>
+                <p class="insight-description" id="overallDetail">No periods recorded yet.</p>
+                <div
+                    class="progress overall-progress"
+                    id="overallProgress"
+                    role="progressbar"
+                    aria-label="Overall attendance"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                >
+                    <div class="progress-fill neutral"></div>
+                </div>
+            </article>
+
+            <article class="insight-card" id="safeSkipCard" data-status="no_data">
+                <div class="insight-label-row">
+                    <span>Safe to skip</span>
+                </div>
+                <strong class="insight-value" id="safeSkipPeriods">—</strong>
+                <p class="insight-description" id="safeSkipDetail">Available after periods are recorded.</p>
+            </article>
+
+            <article class="insight-card" id="recoveryCard" data-status="no_data">
+                <div class="insight-label-row">
+                    <span>Attendance recovery</span>
+                </div>
+                <strong class="insight-value" id="recoveryPeriods">—</strong>
+                <p class="insight-description" id="recoveryDetail">Available after periods are recorded.</p>
+            </article>
+
+            <article class="insight-card" id="statusCard" data-status="no_data">
+                <div class="insight-label-row">
+                    <span>Attendance status</span>
+                    <span class="status-pill">75% target</span>
+                </div>
+                <strong class="insight-value status-value" id="attendanceStatus">—</strong>
+                <p class="insight-description" id="attendanceStatusDetail">No periods recorded yet.</p>
+            </article>
+
+        </section>
+
+        <section class="attendance-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Subject-wise attendance</h2>
+                    <p>Current percentage and attended periods for each subject.</p>
+                </div>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search subjects"
+                    aria-label="Search subjects"
+                >
+            </div>
+
+            <div id="attendanceList" class="attendance-grid"></div>
+            <p id="searchEmpty" class="empty-state" hidden>No subjects match your search.</p>
+
+        </section>
+
+        <button id="newLoginBtn" class="secondary-button" type="button">Refresh attendance or change account</button>
+
+    </section>
+
+</div>
+
+<script src="/script.js"></script>
+
+</body>
+</html>
